@@ -4,6 +4,11 @@
   "license": "MIT",
   "scripts": {
     "nx": "nx",
+    "nx:migrate:init": "pnpm exec nx migrate --include=all latest",
+    "nx:migrate:install": "pnpm install --no-frozen-lockfile",
+    "nx:migrate:run": "pnpm exec nx migrate --run-migrations=migrations.json --if-exists",
+    "nx:migrate:cleanup": "node -e \"const fs=require('fs');fs.rmSync('migrations.json',{force:true});fs.rmSync('tools/ai-migrations',{recursive:true,force:true})\"",
+    "nx:migrate": "pnpm nx:migrate:init && pnpm nx:migrate:install && pnpm nx:migrate:run && pnpm nx:migrate:cleanup",
     "preinstall": "npx only-allow pnpm"
   },
   "private": true,
